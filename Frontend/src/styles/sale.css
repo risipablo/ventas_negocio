@@ -174,10 +174,10 @@
      así todos los productos de una misma venta comparten color.
    - Tablas con un solo <tbody> (productos, proveedores): alterna fila por fila. */
 .sale-table tbody:nth-of-type(even) td {
-  background: #f3f5fa;
+  background: rgb(237, 242, 247);
 }
 .sale-table tbody:only-of-type tr:nth-child(even) td {
-  background: #f3f5fa;
+    background: rgb(238, 241, 245);
 }
 
 /* Hover por producto: se resalta la fila del producto bajo el mouse,
