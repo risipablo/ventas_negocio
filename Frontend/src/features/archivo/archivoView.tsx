@@ -33,7 +33,7 @@ export const ArchivosView = () => {
   };
 
   const handlePreview = (file: IArchivo) => {
-    const url = `http://localhost:3001${file.ruta}`;
+    const url = `https://ventas-negocio.onrender.com${file.ruta}`;
     
     if (file.tipo.startsWith('image/')) {
       setPreviewImage(url);
@@ -96,7 +96,7 @@ export const ArchivosView = () => {
 
                   {/* BOTÓN DESCARGAR */}
                   <a 
-                    href={`http://localhost:3001${file.ruta}`} 
+                    href={`https://ventas-negocio.onrender.com${file.ruta}`} 
                     download={file.nombreOriginal}
                     target="_blank" 
                     rel="noreferrer" 
