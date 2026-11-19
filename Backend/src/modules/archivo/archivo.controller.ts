@@ -46,8 +46,9 @@ export const deleteArchivo = async (req: Request, res: Response): Promise<void> 
     const archivo = await ArchivoModel.findOneAndDelete({ _id: id, userId });
     if (!archivo) { res.status(404).json({ error: 'Archivo no encontrado' }); return; }
     
-    // Eliminar el archivo físico del disco
-    const filePath = path.join(__dirname, '../../../uploads', archivo.nombreGuardado);
+    
+    const filePath = path.join(process.cwd(), 'uploads', archivo.nombreGuardado);
+    
     if (fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
     }
