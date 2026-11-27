@@ -45,6 +45,7 @@ export const GastoContainer = ({ list, loading, onDelete, onUpdate, onEdit }: Pr
     onUpdate(gasto._id!, {
       estado: isPagando ? 'pagado' : 'impago',
       fechaPago: isPagando ? new Date().toISOString() : null,
+      fechaVencimiento: gasto.fechaVencimiento,
     });
   };
 
@@ -74,6 +75,7 @@ export const GastoContainer = ({ list, loading, onDelete, onUpdate, onEdit }: Pr
                   <th>Monto</th>
                   <th>Estado</th>
                   <th>Fecha Pago</th>
+                  <th>Vencimiento</th>
                   <th>Acciones</th>
                 </tr>
               </thead>
@@ -95,6 +97,9 @@ export const GastoContainer = ({ list, loading, onDelete, onUpdate, onEdit }: Pr
                       </td>
                       <td data-label="Fecha Pago">
                          {gasto.fechaPago ? formatDate(gasto.fechaPago) : '—'} 
+                      </td>
+                      <td data-label="Fecha Vencimiento">
+                        {formatDate(gasto.fechaVencimiento || '')}
                       </td>
                       <td data-label="Acciones">
                         <div className="cell-actions">

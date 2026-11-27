@@ -8,6 +8,7 @@ export interface IGasto {
   monto: number;
   estado: EstadoGasto;
   fechaPago?: string | null;
+  fechaVencimiento?: string | null;
   createdAt?: string;
   updatedAt?: string;
 }

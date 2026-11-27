@@ -19,7 +19,7 @@ const AGES = [
   'Pouch', 'Weight Control', 'Medicado'
 ];
 const CONDITIONS = ['-', 'Efectivo', 'No actualizado', 'Discontinuado'];
-const CATEGORIES = ['Alimento', 'Accesorio', 'Indumentaria', 'Húmedo', 'Snack', 'Pipeta', 'Higiene', 'Hueso'];
+const CATEGORIES = ['Alimento', 'Accesorio', 'Indumentaria', 'Húmedo', 'Snack', 'Pipeta', 'Higiene', 'Hueso','Medicamento'];
 
 const initialFormState = {
   marca: '',

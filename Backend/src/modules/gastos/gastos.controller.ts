@@ -11,11 +11,11 @@ export const getGastos = async (req: Request, res: Response): Promise<void> => {
 };
 
 export const addGasto = async (req: Request, res: Response): Promise<void> => {
-  const { proveedor, fecha, numeroBoleta, monto, estado } = req.body;
+  const { proveedor, fecha, numeroBoleta, monto,fechaVencimiento, estado } = req.body;
   const userId = req.user?._id;
   if (!userId) { res.status(401).json({ error: 'No autorizado' }); return; }
   try {
-    const nuevo = new GastoModel({ proveedor, fecha, numeroBoleta, monto, estado, userId });
+    const nuevo = new GastoModel({ proveedor, fecha, numeroBoleta, monto,fechaVencimiento, estado, userId });
     await nuevo.save();
     res.status(201).json(nuevo);
   } catch (err) { res.status(500).json({ error: (err as Error).message }); }
@@ -23,7 +23,7 @@ export const addGasto = async (req: Request, res: Response): Promise<void> => {
 
 export const updateGasto = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
-  const { proveedor, fecha, numeroBoleta, monto, estado, fechaPago } = req.body;
+  const { proveedor, fecha, numeroBoleta, monto, estado, fechaPago,fechaVencimiento } = req.body;
   const userId = req.user?._id;
   
   if (!userId) { res.status(401).json({ error: 'No autorizado' }); return; }
@@ -31,7 +31,7 @@ export const updateGasto = async (req: Request, res: Response): Promise<void> =>
   try {
     const updated = await GastoModel.findOneAndUpdate(
       { _id: id, userId },
-      { proveedor, fecha, numeroBoleta, monto, estado, fechaPago },
+      { proveedor, fecha, numeroBoleta, monto, estado, fechaPago,fechaVencimiento },
       { new: true }
     );
     if (!updated) { res.status(404).json({ error: 'Gasto no encontrado' }); return; }

@@ -9,6 +9,7 @@ export interface IGasto extends Document {
   monto: number;
   estado: EstadoGasto;
   fechaPago?: Date | null;
+  fechaVencimiento: Date;
   userId: Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;

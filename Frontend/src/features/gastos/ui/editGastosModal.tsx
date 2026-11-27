@@ -25,6 +25,7 @@ export const EditGastoModal = ({ isOpen, item, onClose, onUpdate }: Props) => {
         monto: item.monto,
         estado: item.estado,
         fechaPago: item.fechaPago ? item.fechaPago.split('T')[0] : '',
+        fechaVencimiento: item.fechaVencimiento ? item.fechaVencimiento.split('T')[0] : '',
       });
     }
   }, [item, isOpen]);
@@ -113,15 +114,15 @@ export const EditGastoModal = ({ isOpen, item, onClose, onUpdate }: Props) => {
               </select>
               
               
-              <input
+            <input
                 type="date"
-                name="fechaPago"
-                value={form.fechaPago || ''}
+                name="fechaVencimiento"
+                value={form.fechaVencimiento || ''}
                 onChange={handleChange}
-                disabled={form.estado !== 'pagado'}
-                title="Fecha de pago"
-                style={{ opacity: form.estado !== 'pagado' ? 0.5 : 1 }}
+                title="Fecha de vencimientp"
               />
+
+              
             </div>
 
             <div className="pf-actions" style={{ marginTop: '16px' }}>

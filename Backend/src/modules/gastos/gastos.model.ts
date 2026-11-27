@@ -14,6 +14,7 @@ const GastoSchema = new Schema<IGasto>({
     default: 'impago'
   },
   fechaPago: { type: Date, default: null },
+  fechaVencimiento: { type: Date, required: true },
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true }
 }, { timestamps: true });
 

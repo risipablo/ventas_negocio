@@ -15,6 +15,7 @@ const initialFormState = {
   fecha: new Date().toISOString().slice(0, 10),
   numeroBoleta: '',
   monto: 0,
+  fechaVencimiento: new Date().toISOString().slice(0, 10),
   estado: 'impago' as EstadoGasto,
 };
 
@@ -35,7 +36,7 @@ export const GastoForm = ({ isOpen, onToggle, onAdd }: Props) => {
     setLoading(true);
     try {
       const pagoDate = form.estado === 'pagado' ? new Date().toISOString() : null;
-      await onAdd({ ...form, fechaPago: pagoDate });
+      await onAdd({ ...form, fechaPago: pagoDate});
       setForm(initialFormState);
       onToggle();
     } catch (error) {
@@ -106,6 +107,20 @@ export const GastoForm = ({ isOpen, onToggle, onAdd }: Props) => {
                   </option>
                 ))}
               </select>
+
+              
+              <div>
+                  <input
+                    type="date"
+                    name="fechaVencimiento"
+                    value={form.fechaVencimiento}
+                    onChange={handleChange}
+                    required
+                  />
+                  <small>Fecha vencimiento </small>
+              </div>
+
+
             </div>
 
             <div className="pf-actions">

@@ -21,7 +21,7 @@ const AGES = [
     'Derma Mini Adulto', 'Urinary', 'Senior', 'Criadores', 'Lata',
     'Pouch', 'Weight Control', 'Medicado'
 ];
-const CATEGORIES = ['Alimento', 'Accesorio', 'Indumentaria', 'Húmedo', 'Snack', 'Pipeta', 'Higiene', 'Hueso'];
+const CATEGORIES = ['Alimento', 'Accesorio', 'Indumentaria', 'Húmedo', 'Snack', 'Pipeta', 'Higiene', 'Hueso', 'Medicamento'];
 
 const CONDICIONES = ['-', 'Efectivo', 'No actualizado', 'Discontinuado'];
 

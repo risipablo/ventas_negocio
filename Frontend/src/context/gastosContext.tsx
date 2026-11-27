@@ -1,5 +1,4 @@
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
-
 import toast from 'react-hot-toast';
 import type { IGasto } from '../features/gastos/types/gastos.types';
 import axiosInstance from '../config/axiosConfig';

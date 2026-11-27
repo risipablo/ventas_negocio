@@ -21,7 +21,7 @@ export const GastoMaster = () => {
   const [filteredGastos, setFilteredGastos] = useState<IGasto[]>([]);
   const { lastSaleProduct, totalMonto } = useStatsGastos(gastos, filteredGastos);
   
-  const { query, setQuery, results } = useSearch<IGasto>(gastos, ['proveedor', 'numeroBoleta', 'estado','fecha','fechaPago','monto']);
+  const { query, setQuery, results } = useSearch<IGasto>(gastos, ['proveedor', 'numeroBoleta', 'estado','fecha','fechaPago','fechaVencimiento','monto']);
   
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<IGasto | null>(null);
