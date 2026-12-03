@@ -254,6 +254,38 @@
 .stats-empty { margin: 0; padding: 32px 8px; text-align: center; color: var(--muted); font-size: 0.9rem; }
 
 /* =========================================================
+   Ajustes específicos para el Donut de Proveedores
+   ========================================================= */
+.chart-box--provider-donut .donut {
+  /* Damos más espacio a la gráfica */
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 32px; 
+}
+
+.chart-box--provider-donut .donut__chart {
+  height: 300px; /* Gráfico más grande */
+}
+
+.chart-box--provider-donut .donut__legend {
+  gap: 0; 
+}
+
+.chart-box--provider-donut .donut__legend li {
+  grid-template-columns: 12px minmax(0, 1fr) auto auto;
+  padding: 12px 0; 
+}
+
+/* Forzamos que el nombre tome el espacio central */
+.chart-box--provider-donut .donut__name {
+  padding-right: 16px; 
+}
+
+/* Juntamos el monto y el porcentaje pegados a la derecha */
+.chart-box--provider-donut .donut__amount {
+  margin-right: 8px; 
+}
+
+/* =========================================================
    Responsive
    ========================================================= */
 @media (max-width: 960px) {
@@ -279,6 +311,14 @@
 
   .donut { grid-template-columns: 1fr; gap: 12px; }
   .donut__chart { height: 220px; max-width: 280px; width: 100%; margin: 0 auto; }
+  
+  /* Responsive para el donut de proveedores */
+  .chart-box--provider-donut .donut {
+    grid-template-columns: 1fr;
+  }
+  .chart-box--provider-donut .donut__chart {
+    height: 250px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

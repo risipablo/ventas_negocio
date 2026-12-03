@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CalendarDays, ChevronDown, X, DollarSign, Receipt, Calculator } from 'lucide-react';
+import { CalendarDays, ChevronDown, X, DollarSign, Receipt, Calculator, Trophy } from 'lucide-react';
 import {
   Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
@@ -24,7 +24,6 @@ const MONTHS = [
   { value: 11, label: 'Noviembre' }, { value: 12, label: 'Diciembre' },
 ];
 
-/** Color por estado del gasto (se reconoce por el nombre) */
 const estadoColor = (name: string) => {
   const n = name.toLowerCase();
   if (n.includes('impag') || n.includes('pendiente')) return '#e5342f';
@@ -33,8 +32,20 @@ const estadoColor = (name: string) => {
   return '#1d5fc9';
 };
 
-/** "2026-10-05T00:00:00Z" -> [2026, 10, 5] (sin pasar por Date, así no se corre un día por la zona horaria) */
 const ymd = (iso: string) => iso.split('T')[0].split('-').map(Number) as [number, number, number];
+
+const PROVEEDOR_COLORS = [
+  '#1d5fc9', '#17803f', '#f59e0b', '#e5342f', '#7c3aed',
+  '#0d9488', '#db2777', '#ea580c', '#4f46e5', '#65a30d',
+];
+
+const colorForProveedor = (name: string) => {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return PROVEEDOR_COLORS[Math.abs(hash) % PROVEEDOR_COLORS.length];
+};
 
 export const ExpensesStatsView = ({ gastos }: Props) => {
   const isMobile = useIsMobile();
@@ -67,6 +78,42 @@ export const ExpensesStatsView = ({ gastos }: Props) => {
     [filteredGastos]
   );
 
+  // ---- Promedio por semana ----
+  const promedioPorSemana = useMemo(() => {
+    if (filteredGastos.length === 0) return 0;
+    const semanas: Record<number, number> = {};
+    filteredGastos.forEach((g) => {
+      const [, , d] = ymd(g.fecha);
+      const semana = Math.ceil(d / 7);
+      semanas[semana] = (semanas[semana] || 0) + g.monto;
+    });
+    const totalSemanas = Object.values(semanas);
+    return totalSemanas.reduce((acc, v) => acc + v, 0) / totalSemanas.length;
+  }, [filteredGastos]);
+
+  // ---- Proveedor con mayor gasto ----
+  const proveedorMayorGasto = useMemo(() => {
+    if (filteredGastos.length === 0) return { nombre: '—', monto: 0 };
+    const porProveedor: Record<string, number> = {};
+    filteredGastos.forEach((g) => {
+      porProveedor[g.proveedor] = (porProveedor[g.proveedor] || 0) + g.monto;
+    });
+    const [nombre, monto] = Object.entries(porProveedor).sort((a, b) => b[1] - a[1])[0];
+    return { nombre, monto };
+  }, [filteredGastos]);
+
+  // ---- Gastos por proveedor (para dona) ----
+  const gastosPorProveedor = useMemo(() => {
+    const porProveedor: Record<string, number> = {};
+    filteredGastos.forEach((g) => {
+      porProveedor[g.proveedor] = (porProveedor[g.proveedor] || 0) + g.monto;
+    });
+    return Object.entries(porProveedor)
+      .map(([name, value]) => ({ name: cap(name), value }))
+      .sort((a, b) => b.value - a.value);
+  }, [filteredGastos]);
+
+  // ---- Gastos por estado ----
   const gastosPorEstado = useMemo(() => {
     const counts: Record<string, number> = {};
     filteredGastos.forEach((g) => {
@@ -75,18 +122,22 @@ export const ExpensesStatsView = ({ gastos }: Props) => {
     return Object.entries(counts).map(([name, value]) => ({ name: cap(name), value }));
   }, [filteredGastos]);
 
-  const gastosPorDia = useMemo(() => {
-    const days: Record<string, number> = {};
+  // ---- NUEVO: Gastos por semana ----
+  const gastosPorSemana = useMemo(() => {
+    const semanas: Record<number, number> = {};
     filteredGastos.forEach((g) => {
-      const day = g.fecha.split('T')[0];
-      days[day] = (days[day] || 0) + g.monto;
+      const [, , d] = ymd(g.fecha);
+      const semana = Math.ceil(d / 7);
+      semanas[semana] = (semanas[semana] || 0) + g.monto;
     });
-    return Object.keys(days)
-      .sort()
-      .map((day) => {
-        const [, m, d] = day.split('-');
-        return { date: `${d}/${m}`, total: days[day] };
-      });
+
+    return Object.keys(semanas)
+      .map(Number)
+      .sort((a, b) => a - b)
+      .map((s) => ({
+        date: `Sem ${s}`,
+        total: semanas[s],
+      }));
   }, [filteredGastos]);
 
   const now = new Date();
@@ -103,7 +154,7 @@ export const ExpensesStatsView = ({ gastos }: Props) => {
 
   return (
     <div className="stats-view">
-      {/* ---------- Filtros ---------- */}
+      
       <div className="filter-sales">
         <div className="filter-sales__row">
           <div className="filter-field">
@@ -181,11 +232,20 @@ export const ExpensesStatsView = ({ gastos }: Props) => {
         <div className="stats-card stats-card--accent stats-card--amber">
           <div className="stats-card__header">
             <span className="stats-card__icon stats-card__icon--amber"><Calculator size={18} /></span>
-            <span>Promedio por boleta</span>
+            <span>Promedio por semana</span>
           </div>
-          <strong className="stats-card__value">
-            {money(totalGastos / (filteredGastos.length || 1))}
+          <strong className="stats-card__value">{money(promedioPorSemana)}</strong>
+        </div>
+
+        <div className="stats-card stats-card--accent stats-card--orange">
+          <div className="stats-card__header">
+            <span className="stats-card__icon stats-card__icon--orange"><Trophy size={18} /></span>
+            <span>Proveedor con mayor gasto</span>
+          </div>
+          <strong className="stats-card__value" style={{ fontSize: '1.3rem' }}>
+            {(proveedorMayorGasto.nombre).slice(0, 1).toUpperCase() + proveedorMayorGasto.nombre.slice(1).toLowerCase()}
           </strong>
+          <p>{money(proveedorMayorGasto.monto)}</p>
         </div>
       </div>
 
@@ -204,14 +264,14 @@ export const ExpensesStatsView = ({ gastos }: Props) => {
 
         <section className="chart-box">
           <div className="chart-box__header">
-            <h3>Gastos por día</h3>
+            <h3>Gastos por semana</h3>
           </div>
-          {gastosPorDia.length === 0 ? (
+          {gastosPorSemana.length === 0 ? (
             <p className="stats-empty">Sin datos para mostrar</p>
           ) : (
             <div className="chart-canvas">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={gastosPorDia} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
+                <BarChart data={gastosPorSemana} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
                   <CartesianGrid stroke={GRID_STROKE} strokeDasharray="3 3" vertical={false} />
                   <XAxis dataKey="date" tickLine={false} axisLine={false} tick={AXIS_TICK} />
                   <YAxis
@@ -229,6 +289,22 @@ export const ExpensesStatsView = ({ gastos }: Props) => {
           )}
         </section>
       </div>
+
+      {/* ---------- Gráfico de proveedores ---------- */}
+      <section className="chart-box chart-box--provider-donut">
+        <div className="chart-box__header">
+          <h3>Gastos por proveedor</h3>
+        </div>
+        {gastosPorProveedor.length === 0 ? (
+          <p className="stats-empty">Sin datos para mostrar</p>
+        ) : (
+          <DonutBreakdown
+            data={gastosPorProveedor}
+            colorFor={(name) => colorForProveedor(name)}
+            centerLabel="Total proveedores"
+          />
+        )}
+      </section>
     </div>
   );
 };
