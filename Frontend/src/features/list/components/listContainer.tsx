@@ -19,12 +19,13 @@ interface ExtendedProps extends ListContainerProps {
 }
 
 
-type CondVariant = 'none' | 'cash' | 'outdated' | 'discontinued';
+type CondVariant = 'none' | 'cash' |'promo'|'outdated' | 'discontinued';
 
 const getCondVariant = (condicion?: string): CondVariant => {
   const c = condicion?.toLowerCase().trim() || '';
   if (c === 'no actualizado') return 'outdated';
   if (c === 'discontinuado') return 'discontinued';
+  if (c === 'promocion') return 'promo'
   if (c === 'efectivo' || c === 'efectivo/débito') return 'cash';
   return 'none';
 };
@@ -164,6 +165,7 @@ export const ListContainer = ({
             
             <ul className="cond-legend" aria-label="Referencia de colores por condición">
               <li><span className="cond-dot cond-dot--cash" />Efectivo</li>
+              <li><span className="cond-dot cond-dot--promo" />Promocion</li>
               <li><span className="cond-dot cond-dot--outdated" />No actualizado</li>
               <li><span className="cond-dot cond-dot--discontinued" />Discontinuado</li>
             </ul>

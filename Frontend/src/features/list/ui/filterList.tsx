@@ -23,7 +23,7 @@ const AGES = [
 ];
 const CATEGORIES = ['Alimento', 'Accesorio', 'Indumentaria', 'Húmedo', 'Snack', 'Pipeta', 'Higiene', 'Hueso', 'Medicamento'];
 
-const CONDICIONES = ['-', 'Efectivo', 'No actualizado', 'Discontinuado'];
+const CONDICIONES = ['-', 'Efectivo','Promocion','No actualizado', 'Discontinuado'];
 
 export const FilterList = ({
     products,
