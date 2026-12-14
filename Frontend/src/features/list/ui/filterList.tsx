@@ -17,9 +17,9 @@ interface Props {
 
 const PETS = ['Perro', 'Gato', 'Mixto'];
 const AGES = [
-    'Adulto', 'Mini Adulto', 'Cachorro', 'Mini Puppy', 'Derma Adulto',
-    'Derma Mini Adulto', 'Urinary', 'Senior', 'Criadores', 'Lata',
-    'Pouch', 'Weight Control', 'Medicado'
+  'Adulto', 'Mini Adulto', 'Cachorro', 'Mini Puppy', 'Derma Adulto',
+  'Derma Mini Adulto', 'Urinary', 'Senior', 'Esterilizado','Criadores', 'Lata',
+  'Pouch', 'Weight Control', 'Medicado'
 ];
 const CATEGORIES = ['Alimento', 'Accesorio', 'Indumentaria', 'Húmedo', 'Snack', 'Pipeta', 'Higiene', 'Hueso', 'Medicamento'];
 

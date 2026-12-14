@@ -2,8 +2,6 @@ import { useState, useEffect } from 'react';
 import { Pencil, Trash2, CheckSquare, ShoppingCart } from 'lucide-react';
 import { ModalConfirm } from '../../../components/ui/modalConfirm';
 import { Paginate } from '../../../components/ui/paginate';
-
-
 import '../../../styles/sale.css';
 import type { IProveedor } from '../types/proveedores.type';
 import { useCart } from '../../../context/useCarrito.tsx';

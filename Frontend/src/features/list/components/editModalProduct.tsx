@@ -13,7 +13,7 @@ interface Props {
 const PETS = ['Perro', 'Gato', 'Mixto'];
 const AGES = [
   'Adulto', 'Mini Adulto', 'Cachorro', 'Mini Puppy', 'Derma Adulto',
-  'Derma Mini Adulto', 'Urinary', 'Senior', 'Criadores', 'Lata',
+  'Derma Mini Adulto', 'Urinary', 'Senior', 'Esterilizado','Criadores', 'Lata',
   'Pouch', 'Weight Control', 'Medicado'
 ];
 const CONDITIONS = ['-', 'Efectivo', 'Promocion','No actualizado', 'Discontinuado'];
